@@ -1,5 +1,6 @@
 package com.api.ecommerce.controller;
 
+import com.api.ecommerce.exception.RecursoNaoEncontradoException;
 import com.api.ecommerce.model.AvaliacaoProduto;
 import com.api.ecommerce.model.ItemPedido;
 import com.api.ecommerce.model.avaliacao.AvaliacaoGetDTO;
@@ -25,6 +26,8 @@ public class ProdutoController {
     private ResponseEntity<ProdutoGetDTO> insert(@RequestBody ProdutoPostDTO produtoPostDTO) {
         try {
             return ResponseEntity.ok(produtoService.save(produtoPostDTO));
+        } catch (RecursoNaoEncontradoException e) {
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
         } catch (RuntimeException e) {
             return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
         }
@@ -34,6 +37,8 @@ public class ProdutoController {
     private ResponseEntity<CategoriaGetDTO> insertCategoria(@RequestBody CategoriaPostDTO categoriaPostDTO){
         try {
             return ResponseEntity.ok(produtoService.createCategoria(categoriaPostDTO));
+        } catch (RecursoNaoEncontradoException e) {
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
         } catch (RuntimeException e) {
             return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
         }
@@ -43,6 +48,8 @@ public class ProdutoController {
     private ResponseEntity<AvaliacaoGetDTO> insertAvaliacao(@PathVariable Long userId, @RequestBody AvaliacaoPostDTO avaliacaoPostDTO){
         try {
             return ResponseEntity.ok(produtoService.setAvaliacao(avaliacaoPostDTO));
+        } catch (RecursoNaoEncontradoException e) {
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
         } catch (RuntimeException e) {
             return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
         }

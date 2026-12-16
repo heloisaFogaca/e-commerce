@@ -1,5 +1,6 @@
 package com.api.ecommerce.service;
 
+import com.api.ecommerce.exception.RecursoNaoEncontradoException;
 import com.api.ecommerce.model.*;
 import com.api.ecommerce.model.pedido.ItemPedidoGetDTO;
 import com.api.ecommerce.model.pedido.ItemPedidoPostDTO;
@@ -32,7 +33,8 @@ public class UsuarioService {
     }
 
     private Usuario findOne(Long id){
-        return usuarioRepository.findById(id).get();
+        return usuarioRepository.findById(id)
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Usuário " + id + " não encontrado"));
     }
 
     public UsuarioGetDTO password(Long userId, String senha) {
@@ -55,9 +57,10 @@ public class UsuarioService {
 
 
     public ItemPedidoGetDTO order(Long userId, ItemPedidoId itemPedidoId, Integer quantidade) {
-        Usuario usuario = usuarioRepository.findById(userId).get();
+        Usuario usuario = findOne(userId);
 
-        Produto produto = produtoRepository.findById(itemPedidoId.getProdutoId()).get();
+        Produto produto = produtoRepository.findById(itemPedidoId.getProdutoId())
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Produto " + itemPedidoId.getProdutoId() + " não encontrado"));
 
         Pedido pedido = new Pedido();
         pedido.setUsuario(usuario);

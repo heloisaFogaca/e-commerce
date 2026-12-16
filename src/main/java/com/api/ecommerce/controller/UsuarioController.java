@@ -1,5 +1,6 @@
 package com.api.ecommerce.controller;
 
+import com.api.ecommerce.exception.RecursoNaoEncontradoException;
 import com.api.ecommerce.model.ItemPedidoId;
 import com.api.ecommerce.model.pedido.ItemPedidoGetDTO;
 import com.api.ecommerce.model.pedido.ItemPedidoPostDTO;
@@ -21,6 +22,8 @@ public class UsuarioController {
     private ResponseEntity<UsuarioGetDTO> insert(@RequestBody UsuarioPostDTO usuarioPostDTO) {
         try {
             return ResponseEntity.ok(usuarioService.save(usuarioPostDTO));
+        } catch (RecursoNaoEncontradoException e) {
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
         } catch (RuntimeException e) {
             return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
         }
@@ -30,6 +33,8 @@ public class UsuarioController {
     private ResponseEntity<UsuarioGetDTO> changePassword(@PathVariable Long userId, @RequestParam String senha){
         try {
             return ResponseEntity.ok(usuarioService.password(userId, senha));
+        } catch (RecursoNaoEncontradoException e) {
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
         } catch (RuntimeException e) {
             return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
         }
@@ -39,6 +44,8 @@ public class UsuarioController {
     private ResponseEntity<UsuarioGetDTO> changeName(@PathVariable Long userId, @RequestParam String nome){
         try {
             return ResponseEntity.ok(usuarioService.name(userId, nome));
+        } catch (RecursoNaoEncontradoException e) {
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
         } catch (RuntimeException e) {
             return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
         }
@@ -48,6 +55,8 @@ public class UsuarioController {
     private ResponseEntity<ItemPedidoGetDTO> insertPedido(@PathVariable Long userId, @RequestBody ItemPedidoId itemPedidoId, @RequestParam Integer quantidade){
         try {
             return ResponseEntity.ok(usuarioService.order(userId, itemPedidoId, quantidade));
+        } catch (RecursoNaoEncontradoException e) {
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
         } catch (RuntimeException e) {
             return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
         }
