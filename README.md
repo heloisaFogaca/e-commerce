@@ -36,6 +36,13 @@ Entrada e saída da API usam DTOs separados (`PostDTO` e `GetDTO`) para não exp
 | `POST` | `/product/categories` | Cadastra categoria |
 | `POST` | `/product/{userId}/reviews` | Avalia um produto |
 
+## Respostas de erro
+
+| Código | Quando |
+| --- | --- |
+| `404` | Usuário ou produto informado não existe |
+| `400` | Dados inválidos, quantidade menor ou igual a zero ou estoque insuficiente |
+
 ## Como rodar
 
 Pré-requisitos: Java 17 e MySQL rodando em `localhost:3306` (usuário e senha `root`, ou ajuste em `application.properties`).
