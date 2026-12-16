@@ -62,6 +62,13 @@ public class UsuarioService {
         Produto produto = produtoRepository.findById(itemPedidoId.getProdutoId())
                 .orElseThrow(() -> new RecursoNaoEncontradoException("Produto " + itemPedidoId.getProdutoId() + " não encontrado"));
 
+        if (quantidade == null || quantidade <= 0) {
+            throw new IllegalArgumentException("A quantidade precisa ser maior que zero");
+        }
+        if (produto.getQuantidade() < quantidade) {
+            throw new IllegalArgumentException("Estoque insuficiente para o produto " + produto.getNome());
+        }
+
         Pedido pedido = new Pedido();
         pedido.setUsuario(usuario);
         pedido.setStatus(Status.PENDENTE);
